@@ -1,0 +1,162 @@
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+   LIGHTNING — palette for Muhammad Rihdo Izwan
+   base: black & white · accents: volt, navy, amber
+   ────────────────────────────────────────────── */
+
+@theme {
+  --color-volt-300: #8af0ff;
+  --color-volt-400: #4fe4ff;
+  --color-volt-500: #17d4ff;
+  --color-volt-600: #00a8d6;
+  --color-volt-700: #0b7fa3;
+
+  --color-navy-500: #15458f;
+  --color-navy-600: #0f3270;
+  --color-navy-700: #0a2350;
+  --color-navy-800: #071735;
+  --color-navy-900: #040d1f;
+
+  --color-amber-bolt: #ffd60a;
+  --color-amber-deep: #e0a800;
+
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-bolt: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-raised: #f1f5fa;
+  --bg-sunken: #e6edf6;
+  --fg: #040d1f;
+  --fg-muted: #4e627c;
+  --line: #d3dde9;
+  --line-strong: #adbed2;
+  --accent: #0f3270;
+  --accent-fg: #ffffff;
+  --spark: #0b7fa3;
+  --highlight: #ffd60a;
+  --glow: 0 0 0 rgba(0, 0, 0, 0);
+  --grain-opacity: 0.035;
+}
+
+.dark {
+  --bg: #000000;
+  --bg-raised: #071735;
+  --bg-sunken: #040d1f;
+  --fg: #ffffff;
+  --fg-muted: #93a7c4;
+  --line: #16284a;
+  --line-strong: #27406d;
+  --accent: #4fe4ff;
+  --accent-fg: #040d1f;
+  --spark: #4fe4ff;
+  --highlight: #ffd60a;
+  --glow: 0 0 32px rgba(79, 228, 255, 0.28);
+  --grain-opacity: 0.05;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-spark: var(--spark);
+  --color-highlight: var(--highlight);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--highlight);
+  color: #040d1f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Display type: tight, wide, poster-weight */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.prose-measure {
+  max-width: 62ch;
+}
+
+/* The one signature device: a charged rule that reads as a bolt trace */
+.bolt-rule {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--spark) 18%, var(--highlight) 50%, var(--spark) 82%, transparent);
+  box-shadow: var(--glow);
+}
+
+.grid-field {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 78%);
+}
+
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+}
+
+.chip {
+  border: 1px solid var(--line-strong);
+  color: var(--fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+# Salin isi file ini ke file baru bernama .env.local (di folder yang sama), lalu isi nilainya.
+# Situs tetap jalan walau kosong — fitur terkait otomatis nonaktif.
+
+# Buku tamu (Supabase) — Project Settings > API
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+# Form kontak (Formspree) — ambil ID dari URL endpoint, contoh: xayzbqwe
+NEXT_PUBLIC_FORMSPREE_ID=
