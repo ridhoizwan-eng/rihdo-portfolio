@@ -34,9 +34,11 @@ export function PhotoSwap({
   const sy = useSpring(my, { stiffness: 300, damping: 30, mass: 0.4 });
   const sr = useSpring(radius, { stiffness: 180, damping: 26 });
 
-  // Tepi lembut: inti pekat lalu memudar, bukan potongan tajam.
-  const inner = useTransform(sr, (r) => r * 0.52);
-  const revealMask = useMotionTemplate`radial-gradient(circle at ${sx}% ${sy}%, #000 ${inner}%, rgba(0,0,0,0.35) ${sr}%, transparent ${useTransform(sr, (r) => r * 1.35)}%)`;
+  // Inti benar-benar pekat, hanya bibir luarnya yang melembut.
+  // Pita transisi yang lebar bikin dua foto saling tembus, jadi sengaja disempitkan.
+  const core = useTransform(sr, (r) => r * 0.88);
+  const rim = useTransform(sr, (r) => r * 1.14);
+  const revealMask = useMotionTemplate`radial-gradient(circle at ${sx}% ${sy}%, #000 ${core}%, rgba(0,0,0,0.72) ${sr}%, transparent ${rim}%)`;
 
   const tiltX = useTransform(sx, [0, 100], [10, -10]);
   const tiltY = useTransform(sy, [0, 100], [7, -7]);
@@ -58,7 +60,7 @@ export function PhotoSwap({
       ref={ref}
       onMouseEnter={() => {
         setActive(true);
-        radius.set(30);
+        radius.set(33);
       }}
       onMouseMove={onMove}
       onMouseLeave={() => {
@@ -86,6 +88,18 @@ export function PhotoSwap({
           height={1333}
           priority
           className="w-full object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,0.55)]"
+        />
+
+        {/* Tirai gelap mengikuti bentuk reveal: menelan rambut, telinga, dan rahang
+            supaya yang tersisa hanya maskernya. Foto kedua hanya potongan masker,
+            jadi tanpa tirai ini foto asli di bawahnya ikut terlihat. */}
+        <motion.div
+          style={{
+            maskImage: tapped ? fullMask : revealMask,
+            WebkitMaskImage: tapped ? fullMask : revealMask,
+          }}
+          className="absolute inset-0 bg-bg"
+          aria-hidden="true"
         />
 
         <motion.div

@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
-import { CountUp } from "@/components/ui/CountUp";
+import { Odometer } from "@/components/ui/Odometer";
 import { IndonesiaMap } from "@/components/ui/IndonesiaMap";
 import { highlights, statsHook, statsPeriod, statsSub } from "@/data/stats";
 
@@ -42,7 +42,7 @@ export function Stats() {
                 className="display block text-[clamp(2.4rem,7vw,4rem)] text-spark"
                 style={{ textShadow: "0 0 26px color-mix(in srgb, var(--spark) 55%, transparent)" }}
               >
-                <CountUp to={item.value} suffix={item.suffix} duration={1.4 + i * 0.2} />
+                <Odometer value={item.value} suffix={item.suffix} delay={i * 0.14} />
               </span>
               <span className="mt-2 block text-xs font-semibold text-fg-muted">{item.label[lang]}</span>
             </motion.div>

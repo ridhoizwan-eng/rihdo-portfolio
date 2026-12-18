@@ -25,9 +25,9 @@ export function FloatingTools() {
         return {
           file: t.file,
           name: t.name,
-          left: leftSide ? 1.5 + Math.random() * 4 : 94 + Math.random() * 4,
+          left: leftSide ? 0.6 + Math.random() * 2.6 : 96.4 + Math.random() * 2.4,
           top: 8 + Math.floor(i / 2) * 30 + Math.random() * 6,
-          size: 26 + Math.round(Math.random() * 16),
+          size: 28 + Math.round(Math.random() * 14),
           delay: Math.random() * 3,
           drift: 10 + Math.random() * 14,
         };
@@ -38,7 +38,7 @@ export function FloatingTools() {
   if (reduce || drops.length === 0) return null;
 
   return (
-    <div ref={area} className="pointer-events-none fixed inset-0 z-30 hidden overflow-hidden 2xl:block">
+    <div ref={area} className="pointer-events-none fixed inset-0 z-30 hidden overflow-hidden xl:block">
       {drops.map((d) => (
         <motion.div
           key={d.file}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { useLang } from "@/components/providers/LanguageProvider";
+import { Floaty } from "@/components/ui/Floaty";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { t } from "@/lib/i18n";
@@ -29,15 +30,17 @@ export function Skills() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.4, delay: Math.min(i, 10) * 0.045, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={reduce ? undefined : { y: -6, scale: 1.06 }}
-                className="group flex flex-col items-center gap-2 rounded-xl border border-line bg-bg-raised px-2 py-4 transition-colors hover:border-spark"
+                className="group flex flex-col items-center gap-2 rounded-xl border border-line bg-gradient-to-b from-bg-raised/90 to-transparent px-2 py-4 backdrop-blur-sm transition-colors hover:border-spark"
               >
-                <Image
-                  src={toolSrc(tool.file)}
-                  alt={tool.name}
-                  width={64}
-                  height={64}
-                  className="h-10 w-10 object-contain transition-transform duration-300 group-hover:drop-shadow-[0_0_12px_rgba(79,228,255,0.6)]"
-                />
+                <Floaty seed={i} distance={6} tilt={3}>
+                  <Image
+                    src={toolSrc(tool.file)}
+                    alt={tool.name}
+                    width={64}
+                    height={64}
+                    className="h-10 w-10 object-contain transition-all duration-300 group-hover:drop-shadow-[0_0_14px_rgba(79,228,255,0.75)]"
+                  />
+                </Floaty>
                 <span className="text-center text-[11px] font-semibold leading-tight text-fg-muted">{tool.name}</span>
               </motion.div>
             ))}

@@ -8,7 +8,7 @@ export type Work = {
   slug: string;
   title: { id: string; en: string };
   brief: { id: string; en: string };
-  category: "infografis" | "poster" | "feed";
+  category: "infografis" | "poster" | "kolaborasi";
   year: number;
   role: { id: string; en: string };
   tools: string[];
@@ -20,7 +20,7 @@ export type Work = {
 export const workCategoryLabel: Record<Work["category"], { id: string; en: string }> = {
   infografis: { id: "Infografis", en: "Infographic" },
   poster: { id: "Poster", en: "Poster" },
-  feed: { id: "Konten Sosial", en: "Social Content" },
+  kolaborasi: { id: "Kolaborasi", en: "Collaboration" },
 };
 
 const CD = ["CorelDraw"];
@@ -143,7 +143,7 @@ export const works: Work[] = [
       id: "Konten feed Instagram untuk komunitas Creshome — menjaga satu identitas visual lintas puluhan unggahan.",
       en: "Instagram feed content for the Creshome community — holding one visual identity across dozens of posts.",
     },
-    category: "feed", year: 2026,
+    category: "kolaborasi", year: 2026,
     role: { id: "Tim Desainer Media Sosial", en: "Social Media Design Team" },
     tools: ["Canva", "Adobe Lightroom"], image: "/works/sosmed-creshome.webp", aspect: "5/4",
   },
@@ -154,7 +154,7 @@ export const works: Work[] = [
       id: "Materi promosi digital untuk ajang Duta Parlemen Muda.",
       en: "Digital promotional material for the Duta Parlemen Muda programme.",
     },
-    category: "feed", year: 2026,
+    category: "kolaborasi", year: 2026,
     role: { id: "Desainer", en: "Designer" },
     tools: CDC, image: "/works/sosmed-duta-parlemen-muda.webp", aspect: "5/4",
   },
@@ -165,7 +165,7 @@ export const works: Work[] = [
       id: "Konten promosi jasa percetakan — menerjemahkan daftar layanan jadi sesuatu yang enak dilihat.",
       en: "Promotional content for a print service — turning a service list into something worth looking at.",
     },
-    category: "feed", year: 2025,
+    category: "kolaborasi", year: 2025,
     role: { id: "Desain & Marketing", en: "Design & Marketing" },
     tools: CD, image: "/works/sosmed-elok-printing.webp", aspect: "5/4",
   },
@@ -176,7 +176,7 @@ export const works: Work[] = [
       id: "Publikasi kegiatan organisasi lewat media sosial kampus.",
       en: "Publicising organisation activities across campus social media.",
     },
-    category: "feed", year: 2026,
+    category: "kolaborasi", year: 2026,
     role: { id: "Divisi Hubungan Masyarakat", en: "Public Relations Division" },
     tools: CDC, image: "/works/sosmed-exist.webp", aspect: "5/4",
   },
@@ -187,7 +187,7 @@ export const works: Work[] = [
       id: "Identitas visual kampanye GGL Busters untuk kanal media sosialnya.",
       en: "Visual identity for the GGL Busters campaign across its social channels.",
     },
-    category: "feed", year: 2026,
+    category: "kolaborasi", year: 2026,
     role: { id: "Desainer", en: "Designer" },
     tools: CDC, image: "/works/sosmed-ggl-busters.webp", aspect: "5/4",
   },
@@ -198,7 +198,7 @@ export const works: Work[] = [
       id: "Materi visual penyambutan mahasiswa baru Fakultas Ekonomi dan Bisnis.",
       en: "Welcome visuals for new students at the Faculty of Economics and Business.",
     },
-    category: "feed", year: 2026,
+    category: "kolaborasi", year: 2026,
     role: { id: "Desainer", en: "Designer" },
     tools: CD, image: "/works/sosmed-pkkmb-feb-unja.webp", aspect: "5/4",
   },

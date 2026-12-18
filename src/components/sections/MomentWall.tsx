@@ -9,18 +9,23 @@ import { t } from "@/lib/i18n";
 type Card = { src: string; x: number; y: number; z: number; rot: number; w: number };
 
 /** Foto tersebar di ruang 3D. Kamera bergerak maju; tiap foto membesar, lewat, lalu memudar. */
-const CARDS: Card[] = [
-  { src: "/moments/placeholder-1.webp", x: -300, y: -120, z: -2400, rot: -7, w: 230 },
-  { src: "/moments/placeholder-2.webp", x: 280, y: 60, z: -2100, rot: 5, w: 210 },
-  { src: "/moments/placeholder-3.webp", x: -120, y: 180, z: -1800, rot: 3, w: 250 },
-  { src: "/moments/placeholder-4.webp", x: 360, y: -180, z: -1500, rot: -5, w: 220 },
-  { src: "/moments/placeholder-5.webp", x: -380, y: 90, z: -1200, rot: 6, w: 240 },
-  { src: "/moments/placeholder-6.webp", x: 140, y: -200, z: -900, rot: -4, w: 200 },
-  { src: "/moments/placeholder-7.webp", x: -200, y: -40, z: -600, rot: 4, w: 260 },
-  { src: "/moments/placeholder-8.webp", x: 320, y: 170, z: -300, rot: -6, w: 230 },
-];
+// 30 foto disebar di kedalaman berbeda. Pola acaknya tetap (bukan Math.random)
+// supaya tampilan di server dan di browser sama persis.
+const COUNT = 30;
+const CARDS: Card[] = Array.from({ length: COUNT }, (_, i) => {
+  const golden = (i * 137.508 * Math.PI) / 180;
+  const ring = 240 + ((i * 97) % 260);
+  return {
+    src: `/moments/placeholder-${i + 1}.webp`,
+    x: Math.round(Math.cos(golden) * ring),
+    y: Math.round(Math.sin(golden) * ring * 0.62),
+    z: -3400 + i * 108,
+    rot: ((i * 53) % 15) - 7,
+    w: 190 + ((i * 37) % 90),
+  };
+});
 
-const TRAVEL = 2800;
+const TRAVEL = 4200;
 
 export function MomentWall() {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,16 +33,16 @@ export function MomentWall() {
   const { lang } = useLang();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  const headOpacity = useTransform(scrollYProgress, [0, 0.1, 0.22], [0, 1, 0]);
-  const outroOpacity = useTransform(scrollYProgress, [0.82, 0.95], [0, 1]);
+  const headOpacity = useTransform(scrollYProgress, [0, 0.05, 0.14], [0, 1, 0]);
+  const outroOpacity = useTransform(scrollYProgress, [0.88, 0.97], [0, 1]);
 
   if (reduce) {
     return (
       <section className="border-t border-line py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="display mb-8 text-[clamp(1.6rem,4vw,2.6rem)]">{t.moments.heading[lang]}</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {CARDS.map((c) => (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+            {CARDS.slice(0, 10).map((c) => (
               <div key={c.src} className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
                 <Image src={c.src} alt="" fill sizes="220px" className="object-cover" />
               </div>
@@ -49,7 +54,7 @@ export function MomentWall() {
   }
 
   return (
-    <section ref={ref} className="relative h-[340vh] border-t border-line">
+    <section ref={ref} className="relative h-[620vh] border-t border-line">
       <div
         className="sticky top-0 flex h-screen items-center justify-center overflow-hidden"
         style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
@@ -82,8 +87,8 @@ function MomentCard({ card, progress, index }: { card: Card; progress: MotionVal
   );
 
   // Muncul dari kabut, tajam di tengah, lalu memudar saat melewati kamera.
-  const appearAt = (-card.z - 400) / TRAVEL;
-  const passAt = (-card.z + 320) / TRAVEL;
+  const appearAt = (-card.z - 900) / TRAVEL;
+  const passAt = (-card.z + 420) / TRAVEL;
   const opacity = useTransform(
     progress,
     [Math.max(0, appearAt - 0.12), Math.max(0.01, appearAt), Math.min(0.99, passAt), Math.min(1, passAt + 0.08)],

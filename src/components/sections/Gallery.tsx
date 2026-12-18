@@ -8,7 +8,7 @@ import { useLang } from "@/components/providers/LanguageProvider";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Lightbox, type LightboxItem } from "@/components/ui/Lightbox";
 import { t } from "@/lib/i18n";
-import { works, workCategoryLabel } from "@/data/works";
+import { works, workCategoryLabel, type Work } from "@/data/works";
 import { projects } from "@/data/projects";
 import { certificates, certCategoryLabel } from "@/data/certificates";
 
@@ -18,7 +18,11 @@ export function Gallery() {
   const { lang } = useLang();
   const [tab, setTab] = useState<Tab>("works");
   const [open, setOpen] = useState<number | null>(null);
+  const [workCat, setWorkCat] = useState<Work["category"] | "all">("all");
   const track = useRef<HTMLDivElement>(null);
+
+  const shownWorks = workCat === "all" ? works : works.filter((w) => w.category === workCat);
+  const workCats = Array.from(new Set(works.map((w) => w.category)));
 
   const scrollBy = useCallback((dir: 1 | -1) => {
     const el = track.current;
@@ -34,7 +38,7 @@ export function Gallery() {
 
   const lightboxItems: LightboxItem[] =
     tab === "works"
-      ? works.map((w) => ({
+      ? shownWorks.map((w) => ({
           image: w.image,
           title: w.title[lang],
           caption: `${workCategoryLabel[w.category][lang]} · ${w.year} · ${w.tools.join(", ")}`,
@@ -88,6 +92,26 @@ export function Gallery() {
           })}
         </div>
 
+        {tab === "works" && (
+          <div className="mb-6 flex flex-wrap gap-2">
+            {(["all", ...workCats] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => {
+                  setWorkCat(c as Work["category"] | "all");
+                  track.current?.scrollTo({ left: 0 });
+                }}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                  workCat === c ? "bg-spark text-accent-fg" : "chip hover:border-spark hover:text-spark"
+                }`}
+              >
+                {c === "all" ? t.gallery.all[lang] : workCategoryLabel[c as Work["category"]][lang]}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* korsel */}
         <div className="relative">
           <CarouselButton side="left" onClick={() => scrollBy(-1)} label={t.gallery.prev[lang]} />
@@ -95,7 +119,7 @@ export function Gallery() {
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={tab}
+              key={`${tab}-${workCat}`}
               ref={track}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -104,7 +128,7 @@ export function Gallery() {
               className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 pb-6 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {tab === "works" &&
-                works.map((w, i) => (
+                shownWorks.map((w, i) => (
                   <article
                     key={w.slug}
                     className="group w-[250px] min-w-0 shrink-0 snap-start sm:w-[290px]"

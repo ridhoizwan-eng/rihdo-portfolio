@@ -78,8 +78,8 @@ export const t = {
   contact: {
     heading: { id: "Mari bekerja sama", en: "Let's work together" },
     lead: {
-      id: "Butuh poster, infografis, atau pengelolaan konten? Kirim pesan, saya balas secepatnya.",
-      en: "Need a poster, an infographic, or content handled? Send a message and I'll get back to you.",
+      id: "Butuh poster, infografis, atau pengelolaan konten? Hubungi saya langsung lewat jalur di bawah.",
+      en: "Need a poster, an infographic, or content handled? Reach me directly through any of these.",
     },
     name: { id: "Nama", en: "Name" },
     email: { id: "Email", en: "Email" },
@@ -90,6 +90,11 @@ export const t = {
     failed: { id: "Pesan gagal terkirim. Coba lagi atau hubungi lewat email.", en: "Message failed to send. Try again or reach me by email." },
     notConfigured: { id: "Form belum terhubung. Isi NEXT_PUBLIC_FORMSPREE_ID di .env.local.", en: "Form not connected yet. Set NEXT_PUBLIC_FORMSPREE_ID in .env.local." },
     findMe: { id: "Temukan saya", en: "Find me" },
+    basedIn: { id: "Berbasis di", en: "Based in" },
+    closing: {
+      id: "Balasan biasanya dalam 24 jam.",
+      en: "I usually reply within 24 hours.",
+    },
   },
   comments: {
     heading: { id: "Buku tamu", en: "Guestbook" },
