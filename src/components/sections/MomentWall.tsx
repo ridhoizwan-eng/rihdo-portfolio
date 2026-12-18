@@ -5,27 +5,42 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useLang } from "@/components/providers/LanguageProvider";
 import { t } from "@/lib/i18n";
+import { moments } from "@/data/moments";
 
-type Card = { src: string; x: number; y: number; z: number; rot: number; w: number };
+type Card = { src: string; w: number; h: number; x: number; y: number; z: number; rot: number; box: number };
 
 /** Foto tersebar di ruang 3D. Kamera bergerak maju; tiap foto membesar, lewat, lalu memudar. */
-// 30 foto disebar di kedalaman berbeda. Pola acaknya tetap (bukan Math.random)
-// supaya tampilan di server dan di browser sama persis.
-const COUNT = 30;
-const CARDS: Card[] = Array.from({ length: COUNT }, (_, i) => {
+// Semua dokumentasi disebar di kedalaman berbeda. Pola sebarannya tetap
+// (bukan Math.random) supaya tampilan di server dan di browser sama persis.
+// Lebar kartu dihitung dari rasio aslinya: foto berdiri dan foto melebar
+// mendapat luas layar yang sebanding, jadi tidak ada yang perlu dipotong.
+const GAP = 112;
+const NEAREST = -400;
+const CARDS: Card[] = moments.map((m, i) => {
   const golden = (i * 137.508 * Math.PI) / 180;
-  const ring = 240 + ((i * 97) % 260);
+  const ring = 250 + ((i * 97) % 280);
+  const ratio = m.w / m.h;
+  const area = 206 + ((i * 37) % 86);
   return {
-    src: `/moments/placeholder-${i + 1}.webp`,
+    ...m,
     x: Math.round(Math.cos(golden) * ring),
-    y: Math.round(Math.sin(golden) * ring * 0.62),
-    z: -3400 + i * 108,
+    y: Math.round(Math.sin(golden) * ring * 0.6),
+    z: NEAREST - i * GAP,
     rot: ((i * 53) % 15) - 7,
-    w: 190 + ((i * 37) % 90),
+    box: Math.round(area * Math.sqrt(ratio)),
   };
 });
 
-const TRAVEL = 4200;
+// Kartu terjauh harus tetap sempat melewati kamera sebelum scroll habis,
+// kalau tidak ada kartu yang titik munculnya jatuh di luar rentang 0 sampai 1.
+const DEEPEST = -NEAREST + GAP * (moments.length - 1);
+const TRAVEL = DEEPEST + 900;
+
+/** Framer Motion menolak deret keyframe yang turun; ini menjaganya selalu naik. */
+function rising(values: number[]): number[] {
+  let last = 0;
+  return values.map((v) => (last = Math.min(1, Math.max(last, v))));
+}
 
 export function MomentWall() {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,18 +48,18 @@ export function MomentWall() {
   const { lang } = useLang();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
-  const headOpacity = useTransform(scrollYProgress, [0, 0.05, 0.14], [0, 1, 0]);
-  const outroOpacity = useTransform(scrollYProgress, [0.88, 0.97], [0, 1]);
+  const headOpacity = useTransform(scrollYProgress, [0, 0.04, 0.11], [0, 1, 0]);
+  const outroOpacity = useTransform(scrollYProgress, [0.9, 0.98], [0, 1]);
 
   if (reduce) {
     return (
       <section className="border-t border-line py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="display mb-8 text-[clamp(1.6rem,4vw,2.6rem)]">{t.moments.heading[lang]}</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-            {CARDS.slice(0, 10).map((c) => (
-              <div key={c.src} className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
-                <Image src={c.src} alt="" fill sizes="220px" className="object-cover" />
+          <div className="columns-2 gap-4 sm:columns-4 [&>*]:mb-4">
+            {CARDS.slice(0, 12).map((c) => (
+              <div key={c.src} className="overflow-hidden rounded-xl border border-line">
+                <Image src={c.src} alt="" width={c.w} height={c.h} sizes="260px" className="h-auto w-full" />
               </div>
             ))}
           </div>
@@ -54,7 +69,7 @@ export function MomentWall() {
   }
 
   return (
-    <section ref={ref} className="relative h-[620vh] border-t border-line">
+    <section ref={ref} className="relative h-[900vh] border-t border-line">
       <div
         className="sticky top-0 flex h-screen items-center justify-center overflow-hidden"
         style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
@@ -89,18 +104,15 @@ function MomentCard({ card, progress, index }: { card: Card; progress: MotionVal
   // Muncul dari kabut, tajam di tengah, lalu memudar saat melewati kamera.
   const appearAt = (-card.z - 900) / TRAVEL;
   const passAt = (-card.z + 420) / TRAVEL;
-  const opacity = useTransform(
-    progress,
-    [Math.max(0, appearAt - 0.12), Math.max(0.01, appearAt), Math.min(0.99, passAt), Math.min(1, passAt + 0.08)],
-    [0, 1, 1, 0],
-  );
+  const stops = rising([appearAt - 0.1, appearAt, passAt, passAt + 0.07]);
+  const opacity = useTransform(progress, stops, [0, 1, 1, 0]);
 
   return (
     <motion.div
-      className="absolute left-1/2 top-1/2 aspect-[4/5] overflow-hidden rounded-xl border border-white/15 shadow-2xl will-change-transform"
-      style={{ width: card.w, transform, opacity, zIndex: index }}
+      className="absolute left-1/2 top-1/2 overflow-hidden rounded-xl border border-white/15 shadow-2xl will-change-transform"
+      style={{ width: card.box, transform, opacity, zIndex: index }}
     >
-      <Image src={card.src} alt="" fill sizes="300px" className="object-cover" />
+      <Image src={card.src} alt="" width={card.w} height={card.h} sizes="340px" className="h-auto w-full" />
     </motion.div>
   );
 }
