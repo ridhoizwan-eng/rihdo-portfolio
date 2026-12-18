@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import { useLang } from "@/components/providers/LanguageProvider";
-import { Bolt } from "@/components/ui/Bolt";
 import { t } from "@/lib/i18n";
 import { profile } from "@/data/profile";
 
@@ -16,8 +16,8 @@ export function Footer() {
       <div className="bolt-rule" aria-hidden="true" />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-fg text-bg">
-            <Bolt className="h-4 w-4 text-highlight" />
+          <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-bg-raised ring-1 ring-line">
+            <Image src={profile.logo} alt="" width={80} height={100} className="h-[78%] w-[78%] object-contain" />
           </span>
           <p className="text-sm text-fg-muted">
             © {year} {profile.name}. {t.footer.rights[lang]}

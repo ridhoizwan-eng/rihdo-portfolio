@@ -10,6 +10,7 @@ export type ExperienceItem = {
   period: { id: string; en: string };
   place: string;
   mode: { id: string; en: string };
+  logo?: string;
   points: { id: string[]; en: string[] };
 };
 
@@ -20,6 +21,7 @@ export const experience: ExperienceGroup[] = [
     items: [
       {
         org: "Creshome Official",
+        logo: "/logos/creshome.webp",
         role: { id: "Tim Desainer Media Sosial", en: "Social Media Design Team" },
         period: { id: "Februari 2026 — Sekarang", en: "February 2026 — Present" },
         place: "Medan, Sumatra Utara",
@@ -68,6 +70,7 @@ export const experience: ExperienceGroup[] = [
     items: [
       {
         org: "Elok Printing",
+        logo: "/logos/elok.webp",
         role: { id: "Freelance Desain & Marketing", en: "Freelance Design & Marketing" },
         period: { id: "November 2025 — Sekarang", en: "November 2025 — Present" },
         place: "Kota Jambi, Jambi",
@@ -89,6 +92,7 @@ export const experience: ExperienceGroup[] = [
       },
       {
         org: "Elok Printing",
+        logo: "/logos/elok.webp",
         role: { id: "Operator Desain Grafis", en: "Graphic Design Operator" },
         period: { id: "April 2025 — Agustus 2025", en: "April 2025 — August 2025" },
         place: "Kota Jambi, Jambi",
@@ -215,6 +219,7 @@ export const experience: ExperienceGroup[] = [
     items: [
       {
         org: "UKM EXIST Universitas Jambi",
+        logo: "/logos/exist.webp",
         role: { id: "Anggota Divisi Hubungan Masyarakat", en: "Public Relations Division Member" },
         period: { id: "Sekarang", en: "Present" },
         place: "Muaro Jambi, Jambi",
@@ -236,6 +241,7 @@ export const experience: ExperienceGroup[] = [
       },
       {
         org: "Ekstrakurikuler DKV SMK Negeri 1 Jambi",
+        logo: "/logos/smkn1.webp",
         role: { id: "Ketua Ekstrakurikuler", en: "Club President" },
         period: { id: "2023 — 2024", en: "2023 — 2024" },
         place: "Kota Jambi, Jambi",
@@ -257,6 +263,7 @@ export const experience: ExperienceGroup[] = [
       },
       {
         org: "OSIS SMK Negeri 1 Jambi",
+        logo: "/logos/smkn1.webp",
         role: { id: "Kepala Bidang Media Kreatif", en: "Head of Creative Media" },
         period: { id: "2023 — 2024", en: "2023 — 2024" },
         place: "Kota Jambi, Jambi",
@@ -278,6 +285,7 @@ export const experience: ExperienceGroup[] = [
       },
       {
         org: "OSIS SMK Negeri 1 Jambi",
+        logo: "/logos/smkn1.webp",
         role: { id: "Wakil Kepala Sekbid Hubungan Masyarakat", en: "Deputy Head of Public Relations" },
         period: { id: "2022 — 2023", en: "2022 — 2023" },
         place: "Kota Jambi, Jambi",

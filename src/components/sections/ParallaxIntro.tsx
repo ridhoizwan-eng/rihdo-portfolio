@@ -12,32 +12,37 @@ type Poster = { src: string; left: string; top: string; width: string; rotate: n
 
 /** Three depth bands. Each band is scaled about the viewport centre, so
  *  posters near the edge sweep outward while the centre stays readable. */
-const BANDS: { depth: number; opacity: number; posters: Poster[] }[] = [
+const BANDS: { from: number; to: number; opacity: number; posters: Poster[] }[] = [
   {
-    depth: 2.1,
-    opacity: 0.45,
+    // lapisan terjauh — menyusut paling pelan
+    from: 1.25,
+    to: 0.3,
+    opacity: 0.5,
     posters: [
-      { src: "/works/pekan-pemuda-2025.webp", left: "5%", top: "11%", width: "clamp(96px, 11vw, 210px)", rotate: -7 },
-      { src: "/works/comfest-2026.webp", left: "80%", top: "8%", width: "clamp(88px, 10vw, 195px)", rotate: 6 },
-      { src: "/works/posternova-2026.webp", left: "3%", top: "63%", width: "clamp(104px, 12vw, 225px)", rotate: 5 },
-      { src: "/works/nac-week-2026.webp", left: "83%", top: "66%", width: "clamp(96px, 11vw, 210px)", rotate: -5 },
+      { src: "/works/pekan-pemuda-2025.webp", left: "17%", top: "12%", width: "clamp(96px, 11vw, 210px)", rotate: -7 },
+      { src: "/works/comfest-2026.webp", left: "70%", top: "9%", width: "clamp(88px, 10vw, 195px)", rotate: 6 },
+      { src: "/works/posternova-2026.webp", left: "14%", top: "58%", width: "clamp(104px, 12vw, 225px)", rotate: 5 },
+      { src: "/works/nac-week-2026.webp", left: "72%", top: "61%", width: "clamp(96px, 11vw, 210px)", rotate: -5 },
     ],
   },
   {
-    depth: 3.6,
-    opacity: 0.75,
+    from: 2.0,
+    to: 0.16,
+    opacity: 0.8,
     posters: [
-      { src: "/works/ideafest-2026.webp", left: "71%", top: "36%", width: "clamp(120px, 14vw, 250px)", rotate: 5 },
-      { src: "/works/agritonic-2026.webp", left: "14%", top: "28%", width: "clamp(120px, 14vw, 250px)", rotate: -4 },
+      { src: "/works/ideafest-2026.webp", left: "60%", top: "34%", width: "clamp(120px, 14vw, 250px)", rotate: 5 },
+      { src: "/works/agritonic-2026.webp", left: "26%", top: "30%", width: "clamp(120px, 14vw, 250px)", rotate: -4 },
     ],
   },
   {
-    depth: 6.4,
+    // lapisan terdekat — paling besar saat halaman dibuka
+    from: 2.9,
+    to: 0.08,
     opacity: 1,
     posters: [
-      { src: "/works/satria-data-sic-2026.webp", left: "7%", top: "42%", width: "clamp(150px, 19vw, 320px)", rotate: -6 },
-      { src: "/works/tektan-spectra-2026.webp", left: "75%", top: "14%", width: "clamp(142px, 18vw, 305px)", rotate: 7 },
-      { src: "/works/impression-spectra-2026.webp", left: "41%", top: "74%", width: "clamp(136px, 17vw, 290px)", rotate: -4 },
+      { src: "/works/satria-data-sic-2026.webp", left: "30%", top: "44%", width: "clamp(150px, 19vw, 320px)", rotate: -6 },
+      { src: "/works/tektan-spectra-2026.webp", left: "62%", top: "18%", width: "clamp(142px, 18vw, 305px)", rotate: 7 },
+      { src: "/works/impression-spectra-2026.webp", left: "46%", top: "66%", width: "clamp(136px, 17vw, 290px)", rotate: -4 },
     ],
   },
 ];
@@ -88,7 +93,14 @@ export function ParallaxIntro() {
 
         {!reduce &&
           BANDS.map((band, i) => (
-            <Band key={i} progress={scrollYProgress} depth={band.depth} opacity={band.opacity} posters={band.posters} />
+            <Band
+              key={i}
+              progress={scrollYProgress}
+              from={band.from}
+              to={band.to}
+              opacity={band.opacity}
+              posters={band.posters}
+            />
           ))}
 
         {reduce && (
@@ -142,18 +154,21 @@ export function ParallaxIntro() {
 
 function Band({
   progress,
-  depth,
+  from,
+  to,
   opacity,
   posters,
 }: {
   progress: MotionValue<number>;
-  depth: number;
+  from: number;
+  to: number;
   opacity: number;
   posters: Poster[];
 }) {
-  const scale = useTransform(progress, [0, 1], [1, depth]);
-  const fade = useTransform(progress, [0, 0.55, 0.9], [opacity, opacity, 0]);
-  const blur = useTransform(progress, [0.6, 1], ["blur(0px)", "blur(6px)"]);
+  // Mulai besar memenuhi layar, lalu menyusut jadi titik dan menghilang.
+  const scale = useTransform(progress, [0, 1], [from, to]);
+  const fade = useTransform(progress, [0, 0.72, 0.94], [opacity, opacity, 0]);
+  const blur = useTransform(progress, [0, 0.8, 1], ["blur(0px)", "blur(0px)", "blur(6px)"]);
 
   return (
     <motion.div

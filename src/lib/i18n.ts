@@ -18,6 +18,7 @@ export const t = {
   hero: {
     greeting: { id: "Hi, saya", en: "Hi, I'm" },
     photoHint: { id: "Arahkan kursor ke foto", en: "Hover over the photo" },
+    photoHintTouch: { id: "Ketuk foto untuk menukar", en: "Tap the photo to swap" },
     available: { id: "Terbuka untuk proyek desain", en: "Open for design work" },
     scroll: { id: "Gulir", en: "Scroll" },
     viewWork: { id: "Lihat karya", en: "View work" },
@@ -68,6 +69,11 @@ export const t = {
     filterLevel: { id: "Tingkat", en: "Level" },
     filterCategory: { id: "Bidang", en: "Field" },
     count: { id: "penghargaan", en: "awards" },
+  },
+  moments: {
+    eyebrow: { id: "Di balik karya", en: "Behind the work" },
+    heading: { id: "Ruang, panggung, dan orang-orangnya.", en: "Rooms, stages, and the people in them." },
+    outro: { id: "Lalu, mari bicara.", en: "Now, let's talk." },
   },
   contact: {
     heading: { id: "Mari bekerja sama", en: "Let's work together" },
